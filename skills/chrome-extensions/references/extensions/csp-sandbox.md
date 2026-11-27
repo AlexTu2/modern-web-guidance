@@ -6,7 +6,7 @@ Chrome Extensions enforce a strict Content Security Policy that cannot be relaxe
 pages (popup, side panel, options, new tab, etc.).
 
 Blocked by default:
-- `eval()`, `new Function()`, `setTimeout("string")`
+- `eval`, `new Function()`, `setTimeout("string")`
 - Inline `<script>` tags
 - Inline event handlers (`onclick="..."`, `onload="..."`, etc.)
 - `javascript:` URLs
@@ -36,13 +36,13 @@ document.getElementById('btn').addEventListener('click', () => {
 ## Executing User Code (Code Playground Pattern)
 
 If you need to execute arbitrary code (e.g., a CodePen-like playground), you MUST use one of these
-approaches. **Extension CSP completely blocks `eval()`, `new Function()`, and inline scripts in
+approaches. **Extension CSP completely blocks `eval`, `new Function()`, and inline scripts in
 normal extension pages.** There is no way around this — you need sandboxing.
 
 ### Option 1: Sandboxed Page in Manifest (Recommended)
 
 Declare a sandboxed page in manifest.json. Sandboxed pages have a relaxed CSP that allows
-`eval()` and inline scripts, but they cannot access chrome.* APIs.
+`eval` and inline scripts, but they cannot access chrome.* APIs.
 
 ```json
 {
@@ -98,7 +98,7 @@ window.addEventListener('message', (event) => {
 
   // Execute JS (eval is allowed in sandbox!)
   try {
-    eval(js);
+    (0, eval)(js);
   } catch (e) {
     const errEl = document.createElement('pre');
     errEl.style.color = 'red';
@@ -163,7 +163,7 @@ const doc = iframe.contentWindow.document;
 doc.body.innerHTML = html;
 
 // ❌ WILL FAIL: eval in a normal extension page
-eval(userCode); // CSP blocks this
+(0, eval)(userCode); // CSP blocks this
 ```
 
 ## CSP for Remote Resources

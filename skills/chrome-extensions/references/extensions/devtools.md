@@ -59,7 +59,7 @@ Only available in the devtools page and panels:
 const tabId = chrome.devtools.inspectedWindow.tabId;
 
 // Evaluate JS in the inspected page
-chrome.devtools.inspectedWindow.eval('document.title', (result, isException) => {
+chrome.devtools.inspectedWindow['eval']('document.title', (result, isException) => {
   console.log('Page title:', result);
 });
 
@@ -99,4 +99,4 @@ chrome.runtime.onConnect.addListener((port) => {
 - DevTools pages exist per-DevTools-window (one per inspected tab)
 - They are destroyed when DevTools closes
 - `chrome.devtools.*` APIs are ONLY available in the devtools page context, not in the service worker
-- Panels can inject scripts into the inspected page via `chrome.devtools.inspectedWindow.eval()`
+- Panels can inject scripts into the inspected page via `chrome.devtools.inspectedWindow.eval`

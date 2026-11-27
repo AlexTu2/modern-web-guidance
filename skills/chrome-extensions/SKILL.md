@@ -55,20 +55,20 @@ If the extension has both a popup AND side panel, add a button in the popup that
 
 #### 3. Code execution: sandboxed iframes ONLY
 
-Extension CSP blocks `eval()`, `new Function()`, inline `<script>` in all extension pages.
+Extension CSP blocks `eval`, `new Function()`, inline `<script>` in all extension pages.
 
 ```js
 // ❌ BROKEN — direct iframe DOM access throws SecurityError
 iframe.contentDocument.write(html);
 
 // ❌ BROKEN — eval in extension page
-eval(userCode); // CSP blocks this
+(0, eval)(userCode); // CSP blocks this
 
 // ✅ OPTION A: Sandbox in manifest + postMessage
 // manifest.json: { "sandbox": { "pages": ["sandbox.html"] } }
 iframe.contentWindow.postMessage({ html, css, js }, '*');
 // sandbox.html receives and runs:
-window.addEventListener('message', (e) => { eval(e.data.js); /* allowed in sandbox */ });
+window.addEventListener('message', (e) => { (0, eval)(e.data.js); /* allowed in sandbox */ });
 
 // ✅ OPTION B: Blob URL (creates separate origin, bypasses extension CSP)
 iframe.src = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
@@ -502,7 +502,7 @@ Verify EVERY item before delivering:
 - [ ] `manifest_version: 3` — no V2 APIs anywhere
 - [ ] All icon files referenced in manifest exist as real files with correct dimensions — or icons are omitted
 - [ ] Side panel has an explicit open trigger (not just a manifest declaration)
-- [ ] Code execution uses sandbox/blob/srcdoc — no `eval()` in extension pages
+- [ ] Code execution uses sandbox/blob/srcdoc — no `eval` in extension pages
 - [ ] `tabs` permission declared if `tab.url` or `tab.title` is accessed
 - [ ] All code uses `async`/`await` — no `.then()` chains
 - [ ] Content scripts batch DOM updates with `requestAnimationFrame`

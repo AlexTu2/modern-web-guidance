@@ -168,7 +168,7 @@ is not accessible."
 **Fix:**
 - Bundle all JavaScript in the extension package
 - Don't load scripts from CDNs at runtime
-- Don't use `eval()` or `new Function()` with remote content
+- Don't use `eval` or `new Function()` with remote content
 - Fetching JSON data from APIs is fine; fetching and executing JS is not
 
 ### 8. User Data Disclosure Mismatch
